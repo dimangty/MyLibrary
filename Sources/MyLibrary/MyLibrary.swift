@@ -43,8 +43,8 @@ public class CapthaService
         }
     }
     
-    public func call(handler: @escaping StringBlock) {
-        
+    public func call(key: String, handler: @escaping StringBlock) {
+        clearCache()
         if let token = cacheToken,
            let date = cacheTime {
             let delta = Date().timeIntervalSince(date)
@@ -54,7 +54,7 @@ public class CapthaService
             }
         }
         
-        login(key: "") { [weak self] in
+        login(key: key) { [weak self] in
             guard let recapthaClient = self?.recapthaClient else {
               print("RecaptchaClient creation failed.")
               handler("")
