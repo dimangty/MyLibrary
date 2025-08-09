@@ -6,6 +6,7 @@ import Foundation
 public typealias VoidBlock = () -> Void
 public typealias StringBlock = (String) -> Void
 
+
 public class CapthaService
 {
     var recapthaClient: RecaptchaClient?
